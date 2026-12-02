@@ -1,0 +1,49 @@
+name: Validate DDD & Clean Architecture Handbook
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-validate:
+    name: Python Examples, Architecture Fitness Functions & Markdown Links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Level 1 Tests (Anemic vs Rich Domain)
+        run: python -m unittest discover -s examples/01-anemic-to-rich-domain -p "test_*.py" -v
+
+      - name: Run Level 2 Tests (Tactical DDD E-Commerce)
+        run: python -m unittest discover -s examples/02-ddd-tactical-ecommerce -p "test_*.py" -v
+
+      - name: Run Level 3 Tests (Full Clean + DDD Marketplace + Architecture AST Rules)
+        run: python -m unittest discover -s examples/03-full-clean-ddd-marketplace -p "test_*.py" -v
+
+      - name: Validate Relative Markdown Links
+        run: |
+          python - <<'EOF'
+          import pathlib, re, sys
+          pattern = re.compile(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)')
+          errors = 0
+          for md in pathlib.Path('.').rglob('*.md'):
+              if '.git' in md.parts:
+                  continue
+              text = md.read_text(encoding='utf-8')
+              for m in pattern.finditer(text):
+                  target = m.group(1)
+                  if target.startswith(('http://', 'https://', 'mailto:', 'file://')):
+                      continue
+                  if not (md.parent / target).resolve().exists():
+                      print(f"BROKEN LINK in {md}: {target}", file=sys.stderr)
+                      errors += 1
+          if errors:
+              sys.exit(1)
+          print("All relative Markdown links verified!")
+          EOF

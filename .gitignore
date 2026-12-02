@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Bancos locais / segredos
+*.db
+*.sqlite3
+.env
+.env.*
+
+# SO / Editores
+.DS_Store
+Thumbs.db
+.vscode/
