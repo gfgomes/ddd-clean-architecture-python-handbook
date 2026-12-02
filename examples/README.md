@@ -2,7 +2,7 @@
 
 > **Todos os exemplos rodam direto com Python 3.10+ (zero dependência externa obrigatória para executar todos os testes!)** e usam um único domínio real de ponta a ponta: **E-Commerce + Marketplace/Pagamentos** (nada de gerenciador de TODO!).
 >
-> **Apoio:** [09 — Cookbook de Comandos](../docs/09-cookbook-comandos-e-fluxo-python.md) · [10 — Glossário do Zero](../docs/10-glossario-termos-tecnicos-e-siglas.md)
+> **Apoio:** [00 — Começando do Zero](../docs/00-comecando-do-absoluto-zero.md) · [13 — Cookbook de Comandos](../docs/13-cookbook-comandos-e-fluxo-python.md) · [14 — Glossário do Zero](../docs/14-glossario-termos-tecnicos-e-siglas.md)
 
 | Nível | Caminho Completo no Repositório | Foco Didático | Comando para Rodar Testes |
 | :-: | :--- | :--- | :--- |

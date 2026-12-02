@@ -2,6 +2,17 @@
 
 Todas as mudanças relevantes deste handbook são documentadas aqui seguindo [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [2.0.0] - 2026-12-02
+
+### Alterado (Reescrita Completa com Foco em Iniciantes do Zero)
+- **Expansão e quebra de 11 capítulos densos para 16 capítulos curtos e progressivos (`docs/00` a `docs/15`):**
+  - Novo **[`docs/00-comecando-do-absoluto-zero.md`](docs/00-comecando-do-absoluto-zero.md)**: porta de entrada sem pré-requisitos, com analogia da construção civil, por que código vira "macarrão" e guia de leitura.
+  - Divisão de DDD Estratégico em 2 capítulos (`02` Domínios/Contextos e `03` Context Map/ACL) e DDD Tático em 2 capítulos (`04` Value Objects/Entities e `05` Aggregates/Serviços/Eventos).
+  - Divisão de Clean Architecture em 5 capítulos focados (`06` 3 Paradigmas, `07` SOLID Descomplicado em Python com Antes vs. Depois, `08` Componentes/Fronteiras, `09` Círculos e Regra de Dependência e `10` Banco/Web/Frameworks/Microserviços).
+  - Atualização da Parte III (`11` Juntando tudo em Python, `12` Testes/Fitness Functions/Erros Comuns, `13` Cookbook de Comandos, `14` Glossário A–Z do Zero e `15` Fontes e Trilha de Estudo).
+- **Didática renovada em todos os capítulos:** linguagem direta em português simples, analogias do dia a dia, explicação inline de termos técnicos e siglas, armadilhas de iniciante e mini-desafios práticos de 5 minutos.
+- **Cross-link oficial** no `README.md` para o repositório irmão [Pragmatic Architecture Alternatives (Python)](https://github.com/gfgomes/pragmatic-architecture-alternatives-python) para projetos simples onde DDD pesado não compensa.
+
 ## [1.0.0] - 2026-12-02
 
 ### Adicionado

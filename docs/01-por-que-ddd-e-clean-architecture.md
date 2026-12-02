@@ -1,80 +1,66 @@
-# 01 — Por que DDD e Clean Architecture? (Começando do Zero)
+# 01 — Por Que DDD e Clean Architecture Existem?
 
-> **Fontes base deste capítulo:**
-> - Robert C. Martin — *Clean Architecture*, Parte I (Cap. 1 *What Is Design and Architecture?* e Cap. 2 *A Tale of Two Values*)
-> - Eduard Ghergu, Ph.D. — *Domain-Driven Design: A Pragmatic Approach* (*Why Domain-Driven Design?*)
+> **Fontes base deste capítulo:** Robert C. Martin (*Clean Architecture*, Caps. 1–2) e Eduard Ghergu, Ph.D. (*Domain-Driven Design: A Pragmatic Approach*, *Why DDD?*).
 
 ---
 
-## 1. O Mito de "Design vs. Arquitetura"
+## 1. O Problema que Todo Projeto Sofre Depois de 6 Meses
 
-Robert C. Martin derruba logo no Capítulo 1 um mito muito comum: não existe uma linha dura separando "arquitetura" (alto nível) de "design" (baixo nível). As decisões de baixo nível (nomes de classes, quem importa quem, onde fica uma regra de desconto) sustentam diretamente a arquitetura de alto nível.
+No primeiro mês de um projeto, programar é fácil e rápido. No sexto mês, algo estranho começa a acontecer:
+- Você mexe no cálculo de desconto e **quebra o relatório de estoque**.
+- O time dobra de tamanho, mas as entregas ficam **mais lentas** e cheias de bugs.
+- Ninguém tem coragem de encostar no arquivo `checkout.py` de 1.800 linhas.
 
-> **O objetivo real da arquitetura de software (Uncle Bob):** minimizar o esforço humano necessário para **construir e manter** o sistema ao longo de toda a sua vida útil.
+**Por que isso acontece?** Porque o código funcionou *hoje*, mas ninguém pensou em deixá-lo **fácil de mudar amanhã**.
 
-Se a cada nova feature o time precisa de mais pessoas e mais semanas para entregar menos código — enquanto o número de bugs cresce —, a arquitetura degradou.
-
----
-
-## 2. Os Dois Valores do Software e a Matriz de Eisenhower
-
-Todo software oferece **dois valores** distintos aos stakeholders:
-
-1. **Comportamento (Behavior):** fazer o que o negócio pediu *hoje* (fechar um pedido, aplicar cupom, cobrar no cartão).
-2. **Arquitetura (Soft-ware = "fácil de mudar"):** permitir que o software continue fácil de alterar *amanhã*, quando as regras de negócio mudarem.
-
-Usando a **Matriz de Eisenhower** (Cap. 2 de *Clean Architecture*):
-
-| | **Urgente** | **Não Urgente** |
-| :--- | :--- | :--- |
-| **Importante** | Bugs em produção / regras críticas hoje | **Arquitetura limpa & modelagem do domínio** |
-| **Não Importante** | Pedidos barulhentos sem impacto real | Perfumaria técnica |
-
-- **Comportamento** é urgente, mas nem sempre mais importante que a capacidade de mudar.
-- **Arquitetura** raramente parece "urgente" hoje, mas é **sempre importante**.
-- **Regra de ouro de Uncle Bob:** um programa que funciona hoje mas é impossível de mudar vai morrer quando o negócio evoluir; um programa que tem um bug hoje mas é fácil de mudar sobrevive por décadas.
+> **O objetivo real da arquitetura de software (Robert C. Martin):** diminuir o esforço humano para construir **e manter** o sistema ao longo do tempo.
 
 ---
 
-## 3. O que Cada Disciplina Resolve (e Como Elas se Completam)
+## 2. Os Dois Valores do Software (A Analogia do Carro)
 
-Muita gente confunde **DDD (Domain-Driven Design)** com **Clean Architecture**. Elas **não competem** — elas resolvem problemas ortogonais:
+Todo programa tem **2 valores** (Cap. 2 de *Clean Architecture*):
+
+1. **Comportamento (fazer o que o cliente pediu hoje):** é como o motor do carro ligar e andar.
+2. **Arquitetura (ser fácil de mudar amanhã):** é como conseguir trocar o pneu ou o óleo sem precisar desmontar o motor inteiro!
+
+Na **Matriz de Eisenhower** (Urgente × Importante):
+- **Comportamento** parece sempre *urgente* ("o cliente quer para sexta-feira!").
+- **Arquitetura** quase nunca parece *urgente*, mas é **sempre importante**.
+- **Lição prática:** um programa que funciona hoje mas é impossível de mudar morre na primeira grande mudança de mercado; um programa com um bug hoje mas bem organizado você conserta em 10 minutos!
+
+---
+
+## 3. O Que Cada Um Faz (DDD × Clean Architecture)
+
+Muita gente acha que DDD e Clean Architecture são concorrentes. Na verdade eles são **parceiros perfeitos**:
 
 ```mermaid
 flowchart LR
-    subgraph DDD["DDD — O QUÊ modelar (Complexidade de Negócio)"]
-        D1["Linguagem Ubíqua<br/>(Negócio e Código falam igual)"]
-        D2["Bounded Contexts<br/>(Checkout ≠ Pagamentos ≠ Catálogo)"]
-        D3["Modelo Rico<br/>(Value Objects, Aggregates, Eventos)"]
+    subgraph DDD["DDD = O QUÊ modelar (Regras do Negócio)"]
+        D1["Falar a mesma língua do negócio"]
+        D2["Separar áreas diferentes (Checkout ≠ Pagamentos)"]
+        D3["Proteger dinheiro e estoque dentro de objetos seguros"]
     end
 
-    subgraph CA["Clean Architecture — COMO estruturar (Controle de Dependências)"]
-        C1["Regra de Dependência<br/>(Tudo aponta para o Domínio)"]
-        C2["Fronteiras e Plugins<br/>(Banco, Web e Frameworks são Detalhes)"]
-        C3["Testabilidade Total<br/>(Testar regras sem subir servidor/DB)"]
+    subgraph CA["Clean Architecture = COMO proteger (Estrutura)"]
+        C1["Regras no centro, Banco/Web/FastAPI na borda"]
+        C2["Trocar banco ou API sem quebrar o negócio"]
+        C3["Testar tudo em milissegundos sem servidor"]
     end
 
     DDD -->|"Define o coração do sistema"| CA
-    CA -->|"Protege o domínio contra frameworks e banco"| DDD
+    CA -->|"Blinda o coração contra frameworks"| DDD
 ```
 
-- **DDD** (Eduard Ghergu / Eric Evans) responde: *"Como entender um negócio complexo (como um E-Commerce com estoque, cupons, split e estornos) e transformar essas regras em um modelo fiel que não vira um espaguete?"*
-- **Clean Architecture** (Robert C. Martin) responde: *"Como organizar camadas, pacotes e interfaces para que o banco de dados, o FastAPI, o Redis ou o gateway de pagamento sejam plugins substituíveis que nunca contaminam o domínio?"*
+---
+
+## 4. A Regra de Ouro do Pragmatismo (Eduard Ghergu)
+
+**Você NÃO precisa usar DDD + Clean Architecture em 100% do sistema!**
+- Para telas simples de cadastro (CRUD), use os padrões simples do repositório parceiro ([`pragmatic-architecture-alternatives-python`](https://github.com/gfgomes/pragmatic-architecture-alternatives-python)).
+- Guarde DDD + Clean Architecture para o **coração complexo** onde erros custam caro (ex.: Checkout, Estoque Concorrente, Split de Pagamentos e Ledger Contábil).
 
 ---
 
-## 4. Pragmatismo: Quando NÃO Usar DDD Completo nem Clean Architecture Pesada
-
-Seguindo a linha pragmática de Eduard Ghergu (*Domain-Driven Design: A Pragmatic Approach*):
-
-| Tipo de Projeto / Subdomínio | Abordagem Recomendada | Por quê? |
-| :--- | :--- | :--- |
-| **CRUD simples** (cadastro de estados, tabelas auxiliares, backoffice trivial) | Transaction Script / FastAPI + SQL direto simples | DDD tático completo aqui é *over-engineering* caro sem retorno |
-| **Protótipo descartável** (validar hipótese em 3 dias) | Código simples bem modularizado | Otimize velocidade de aprendizado; refatore se virar produto |
-| **Core Domain complexo** (Checkout anti-overselling, Precificação, Split/Ledger de Marketplace, Antifraude) | **DDD Estratégico + Tático + Clean Architecture** | Regras mudam toda semana e erros custam dinheiro real — aqui o investimento se paga em dobro |
-
-> **Regra pragmática:** você não precisa aplicar DDD tático pesado em 100% do sistema. Aplique forte no **Core Domain** (onde a empresa ganha dinheiro e tem complexidade real) e mantenha simples nos subdomínios de apoio/genéricos!
-
----
-
-**Próximo capítulo:** [02 — DDD Estratégico: Domínio, Linguagem Ubíqua e Bounded Contexts](02-ddd-estrategico.md)
+**Anterior:** [00 — Começando do Zero](00-comecando-do-absoluto-zero.md) | **Próximo:** [02 — DDD Estratégico: Domínios, Linguagem e Bounded Contexts](02-ddd-estrategico-dominios-e-contextos.md)
